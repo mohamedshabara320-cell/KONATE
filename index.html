@@ -335,6 +335,12 @@ body{font-weight:500;--muted:rgba(255,255,255,.86)}
 .nav ul a{font-weight:700}
 .btn{font-weight:800}
 .desc,.det li,.crumb,.lbl{font-weight:600}
+/* v17: no text glow, plain background */
+body{background:#0a0a0a;background-image:none}
+.hero{background:#0a0a0a}
+.hero::before,.hero::after{display:none}
+*{text-shadow:none!important}
+.info .price{text-shadow:none}
 </style>
 </head>
 
