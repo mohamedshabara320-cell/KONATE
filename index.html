@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0A0A0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 /* ==========================================================
@@ -316,6 +316,25 @@ header{background:rgba(10,10,10,.88);backdrop-filter:blur(8px)}
 .cf .order{margin-top:6px}
 @media(max-width:820px){.nav .logo{order:1}.tools{order:2;margin-inline-start:auto;margin-inline-end:8px}.burger{order:3}}
 [hidden]{display:none!important}
+/* v16: bolder, upright Arabic text */
+body{font-weight:500;--muted:rgba(255,255,255,.86)}
+.btn,.cats a,.btn:active,.cats a:hover{transform:none}
+.btn>*,.cats a>*{transform:none}
+.btn:active{transform:scale(.97)}
+.cats a:hover{transform:translateY(-2px)}
+.btn,.cats a,.search input,.sizes button.cairo{border-radius:8px}
+.search input{transform:none;font-weight:700}
+.cats a{font-family:var(--body);font-weight:800;font-size:1.05rem;letter-spacing:0}
+.sec-title{font-family:var(--body);font-weight:900;letter-spacing:0;text-transform:none}
+.sec-title::before{transform:none}
+.card .price,.ci .cp{font-family:var(--body);font-weight:900;letter-spacing:0}
+.card .price{font-size:1.25rem}
+.info .price{font-family:var(--body);font-weight:900}
+.cat-title,.card h3,.info h1,h2,h3{font-weight:800}
+.hero .slogan-ar,.hero p.lead{font-weight:700}
+.nav ul a{font-weight:700}
+.btn{font-weight:800}
+.desc,.det li,.crumb,.lbl{font-weight:600}
 </style>
 </head>
 
