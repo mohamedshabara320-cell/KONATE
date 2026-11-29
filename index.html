@@ -149,6 +149,46 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.96);border-bot
 .card .ph.sel,.hero .ph.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 14px 36px rgba(225,6,0,.3)}
 @media (prefers-reduced-motion:reduce){.hero .ph{animation:none}.card .ph.flip,.hero .ph.flip{animation:none}}
 
+
+/* ---------- Product detail page ---------- */
+main.detail-open > section:not(#detail){display:none}
+#detail[hidden]{display:none}
+main.detail-open ~ .fab{display:none!important}
+.back{display:inline-block;margin-bottom:24px;color:var(--muted);font-weight:600}.back:hover{color:var(--red)}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.gal #galMain{aspect-ratio:4/5;width:100%}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumbs button{flex:1;max-width:96px;aspect-ratio:1;padding:0;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);color:var(--muted);cursor:pointer;overflow:hidden;font:600 .8rem var(--body);transition:border-color .2s,transform .2s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on{border-color:var(--red);transform:translateY(-3px)}
+.info h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900}
+.info .price{color:var(--red);font-weight:900;font-size:1.6rem;margin:6px 0 22px}
+.lbl{font-size:1rem;margin:18px 0 10px;color:var(--muted);font-weight:600}
+.sizes{display:flex;flex-wrap:wrap;gap:10px}
+.sizes button{min-width:56px;min-height:48px;padding:0 14px;background:none;color:var(--white);border:2px solid var(--line);border-radius:var(--radius);font:700 1rem var(--body);cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.sizes button:hover{border-color:var(--white)}
+.sizes button.on{background:var(--red);border-color:var(--red);animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.18) rotateY(180deg)}}
+.sizes.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.hint{color:var(--red);font-weight:600;margin-top:8px}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:var(--radius)}
+.qty button{width:48px;height:48px;background:none;border:0;color:var(--white);font-size:1.4rem;cursor:pointer}
+.qty span{min-width:40px;text-align:center;font-weight:700}
+.order{width:100%;margin-top:26px;min-height:54px}
+.order.off{opacity:.55}
+.desc{line-height:1.9;color:var(--muted);margin-bottom:6px}
+.specs{width:100%;border-collapse:collapse;margin:14px 0 0}
+.specs th{width:38%;text-align:start;color:var(--muted);font-weight:600}
+.specs th,.specs td{padding:11px 0;border-bottom:1px solid var(--line)}
+.specs td{font-weight:700}
+.specs:empty{display:none}
+.det{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.det li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.det li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);transform:rotate(45deg);margin-inline-end:12px}
+@media (max-width:900px){.pd{grid-template-columns:1fr;gap:28px}}
+@media (prefers-reduced-motion:reduce){.sizes button.on,.sizes.shake{animation:none}}
+
 /* ---------- Footer ---------- */
 footer{border-top:1px solid var(--line);padding:56px 0 28px;background:var(--black)}
 .foot{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:center}
@@ -196,7 +236,7 @@ const CONFIG = {
   // Logo file: put your real logo in the same folder and set the name (leave as is to keep the text logo)
   logoFile: "logo.png",
   // Message sent to WhatsApp. {name} is replaced by the product name.
-  message: "أهلاً KONATE WEAR، عايز أطلب {name}. المقاس: ",
+  message: "أهلاً KONATE WEAR، عايز أطلب:", // order text is built on the product page (name, size, price, qty, link)
   // Currency label
   currency: "جنيه"
 };
@@ -205,10 +245,35 @@ const CONFIG = {
 // img: path to the product photo (leave "" to show a placeholder).
 // Photos should show clothes with NO logos or text on them.
 const PRODUCTS = [
-  { name: "ترنج رياضي", price: 999, img: "", alt: "ترنج رياضي أسود بدون أي شعارات" },
-  { name: "هودي",        price: "", img: "", alt: "هودي أسود بدون أي شعارات" },          // TODO: put the real price here (number)
-  { name: "شورت",        price: "", img: "", alt: "شورت رياضي أسود بدون أي شعارات" },    // TODO: put the real price here (number)
-  { name: "تيشيرت",      price: "", img: "", alt: "تيشيرت أسود سادة بدون أي شعارات" }    // TODO: put the real price here (number)
+  { id: "tracksuit",
+    desc: "ترنج رياضي من KONATE WEAR، ملابس جاهزة من المخزون للتمرين وللبس اليومي. التفاصيل الكاملة (الخامة، الألوان، المقاسات المتاحة) بتتأكد معانا على واتساب قبل الطلب.", // TODO: write your own description
+    specs: [["الخامة",""],["اللون",""],["القصة",""],["العناية بالغسيل",""]], // TODO: fill only what you have confirmed; empty rows are hidden
+   name: "ترنج رياضي", price: 999,
+    images: [], // TODO: ["tracksuit-1.jpg","tracksuit-2.jpg","tracksuit-3.jpg"] (photos with NO logos on clothes)
+    sizes: ["M","L","XL","XXL"], // TODO: the sizes you really have
+    details: ["ملابس جاهزة من المخزون","الدفع عند الاستلام","الشحن بيتأكد حسب المحافظة"], // TODO: add colour, fabric, etc. once confirmed
+    alt: "ترنج رياضي أسود بدون أي شعارات" },
+  { id: "hoodie",
+    desc: "هودي من KONATE WEAR، ملابس جاهزة من المخزون للتمرين وللبس اليومي. التفاصيل الكاملة (الخامة، الألوان، المقاسات المتاحة) بتتأكد معانا على واتساب قبل الطلب.", // TODO: write your own description
+    specs: [["الخامة",""],["اللون",""],["القصة",""],["العناية بالغسيل",""]], // TODO: fill only what you have confirmed; empty rows are hidden
+   name: "هودي", price: "", // TODO: real price (number)
+    images: [], sizes: ["M","L","XL","XXL"],
+    details: ["ملابس جاهزة من المخزون","الدفع عند الاستلام","الشحن بيتأكد حسب المحافظة"],
+    alt: "هودي أسود بدون أي شعارات" },
+  { id: "shorts",
+    desc: "شورت من KONATE WEAR، ملابس جاهزة من المخزون للتمرين وللبس اليومي. التفاصيل الكاملة (الخامة، الألوان، المقاسات المتاحة) بتتأكد معانا على واتساب قبل الطلب.", // TODO: write your own description
+    specs: [["الخامة",""],["اللون",""],["القصة",""],["العناية بالغسيل",""]], // TODO: fill only what you have confirmed; empty rows are hidden
+   name: "شورت", price: "", // TODO: real price (number)
+    images: [], sizes: ["M","L","XL","XXL"],
+    details: ["ملابس جاهزة من المخزون","الدفع عند الاستلام","الشحن بيتأكد حسب المحافظة"],
+    alt: "شورت رياضي أسود بدون أي شعارات" },
+  { id: "tshirt",
+    desc: "تيشيرت من KONATE WEAR، ملابس جاهزة من المخزون للتمرين وللبس اليومي. التفاصيل الكاملة (الخامة، الألوان، المقاسات المتاحة) بتتأكد معانا على واتساب قبل الطلب.", // TODO: write your own description
+    specs: [["الخامة",""],["اللون",""],["القصة",""],["العناية بالغسيل",""]], // TODO: fill only what you have confirmed; empty rows are hidden
+   name: "تيشيرت", price: "", // TODO: real price (number)
+    images: [], sizes: ["M","L","XL","XXL"],
+    details: ["ملابس جاهزة من المخزون","الدفع عند الاستلام","الشحن بيتأكد حسب المحافظة"],
+    alt: "تيشيرت أسود سادة بدون أي شعارات" }
 ];
 </script>
 <!-- ======================== END CONFIG ======================== -->
@@ -297,6 +362,33 @@ const PRODUCTS = [
   </div>
 </section>
 
+
+<!-- ---------- Product detail page (opens at #/p/<id>) ---------- -->
+<section id="detail" hidden>
+  <div class="wrap">
+    <a href="#products" class="back" id="backLink">&rarr; رجوع للمنتجات</a>
+    <div class="pd">
+      <div class="gal">
+        <div id="galMain" class="ph"></div>
+        <div id="galThumbs" class="thumbs"></div>
+      </div>
+      <div class="info">
+        <h1 id="pdName"></h1>
+        <div class="price" id="pdPrice"></div>
+        <h3 class="lbl">اختار المقاس</h3>
+        <div class="sizes" id="pdSizes" role="radiogroup" aria-label="المقاس"></div>
+        <p class="hint" id="sizeHint" hidden>اختار المقاس الأول</p>
+        <h3 class="lbl">الكمية</h3>
+        <div class="qty"><button type="button" id="qMinus" aria-label="أقل">&minus;</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="أكتر">+</button></div>
+        <a id="pdOrder" class="btn btn-red order" target="_blank" rel="noopener">اطلب على واتساب</a>
+        <h3 class="lbl">وصف المنتج</h3>
+        <p class="desc" id="pdDesc"></p>
+        <table class="specs" id="pdSpecs"></table>
+        <ul class="det" id="pdDetails"></ul>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- ---------- Footer ---------- -->
@@ -333,22 +425,85 @@ const PRODUCTS = [
    ========================================================== */
 const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 
-// Render product cards
-const grid = document.getElementById('grid');
+// Helpers
+const $ = id => document.getElementById(id);
+const fmtPrice = p => p ? p + " " + CONFIG.currency : "";
+const phHTML = (p, k) => (p.images && p.images[k])
+  ? `<img src="${p.images[k]}" alt="${p.alt || p.name}" loading="lazy">`
+  : `<span>صورة ${p.name}${k ? " " + (k + 1) : ""}</span>`;
+
+// Render product cards (each opens its own page)
+const grid = $('grid');
 PRODUCTS.forEach(p => {
   const card = document.createElement('article');
   card.className = 'card';
-  const media = p.img
-    ? `<div class="ph"><img src="${p.img}" alt="${p.alt || p.name}" loading="lazy"></div>`
-    : `<div class="ph" role="img" aria-label="${p.alt || p.name}"><span>صورة ${p.name}</span></div>`;
   card.innerHTML = `
-    ${media}
+    <div class="ph" role="img" aria-label="${p.alt || p.name}">${phHTML(p, 0)}</div>
     <h3>${p.name}</h3>
-    <div class="price">${p.price ? p.price + " " + CONFIG.currency : "السعر"}</div>
-    <a class="btn btn-white" target="_blank" rel="noopener"
-       href="${waLink(CONFIG.message.replace('{name}', p.name))}">اطلب على واتساب</a>`;
+    <div class="price">${p.price ? fmtPrice(p.price) : "السعر"}</div>
+    <a class="btn btn-white" href="#/p/${p.id}">التفاصيل والمقاس</a>`;
+  card.querySelector('.ph').addEventListener('click', () => setTimeout(() => { location.hash = '#/p/' + p.id; }, 450));
   grid.appendChild(card);
 });
+
+// Product page
+let cur = null, size = "", qty = 1;
+function orderLink() {
+  const url = location.href.split('#')[0] + '#/p/' + cur.id;
+  const lines = [CONFIG.message, "المنتج: " + cur.name, "المقاس: " + (size || "—")];
+  if (cur.price) lines.push("السعر: " + fmtPrice(cur.price));
+  lines.push("الكمية: " + qty, "الرابط: " + url);
+  return waLink(lines.join("\n"));
+}
+function refreshOrder() {
+  $('pdOrder').href = size ? orderLink() : '#';
+  $('pdOrder').classList.toggle('off', !size);
+}
+function showImg(k) {
+  $('galMain').innerHTML = phHTML(cur, k);
+  document.querySelectorAll('#galThumbs button').forEach((b, n) => b.classList.toggle('on', n === k));
+}
+function openProduct(p) {
+  cur = p; size = ""; qty = 1;
+  document.title = p.name + " | KONATE WEAR";
+  $('pdName').textContent = p.name;
+  $('pdPrice').textContent = p.price ? fmtPrice(p.price) : "السعر بيتأكد على واتساب";
+  $('qVal').textContent = 1; $('sizeHint').hidden = true;
+  $('pdSizes').innerHTML = p.sizes.map(z => `<button type="button" role="radio" aria-checked="false" data-s="${z}">${z}</button>`).join('');
+  const n = Math.max(3, (p.images || []).length);
+  $('galThumbs').innerHTML = Array.from({length: n}, (_, k) => `<button type="button" aria-label="صورة ${k + 1}">${(p.images && p.images[k]) ? `<img src="${p.images[k]}" alt="">` : k + 1}</button>`).join('');
+  $('pdDesc').textContent = p.desc || "";
+  $('pdSpecs').innerHTML = (p.specs || []).filter(r => r[1]).map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+  $('pdDetails').innerHTML = (p.details || []).map(d => `<li>${d}</li>`).join('');
+  document.querySelectorAll('#galThumbs button').forEach((b, k) => b.addEventListener('click', () => showImg(k)));
+  showImg(0); refreshOrder();
+}
+$('pdSizes').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  size = b.dataset.s;
+  document.querySelectorAll('#pdSizes button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
+  $('sizeHint').hidden = true; refreshOrder();
+});
+$('qMinus').addEventListener('click', () => { qty = Math.max(1, qty - 1); $('qVal').textContent = qty; refreshOrder(); });
+$('qPlus').addEventListener('click', () => { qty = Math.min(10, qty + 1); $('qVal').textContent = qty; refreshOrder(); });
+$('pdOrder').addEventListener('click', e => {
+  if (!size) {
+    e.preventDefault();
+    $('sizeHint').hidden = false;
+    const z = $('pdSizes'); z.classList.remove('shake'); void z.offsetWidth; z.classList.add('shake');
+  }
+});
+
+// Simple router: #/p/<id> shows the product page, anything else the home page
+function route() {
+  const m = location.hash.match(/^#\/p\/(.+)$/);
+  const p = m && PRODUCTS.find(x => x.id === decodeURIComponent(m[1]));
+  document.querySelector('main').classList.toggle('detail-open', !!p);
+  $('detail').hidden = !p;
+  if (p) { openProduct(p); window.scrollTo(0, 0); }
+  else { document.title = "KONATE WEAR | ستايلك على طريقتك"; }
+}
+window.addEventListener('hashchange', route);
 
 // Contact links
 const generalMsg = "أهلاً KONATE WEAR، عايز أستفسر عن المنتجات.";
@@ -417,6 +572,8 @@ document.querySelectorAll('.why div').forEach(card => {
     el.addEventListener('animationend', e => { if (e.animationName === 'flip3d') el.classList.remove('flip'); });
   });
 })();
+
+route();
 
 // Mobile menu
 const burger = document.getElementById('burger');
